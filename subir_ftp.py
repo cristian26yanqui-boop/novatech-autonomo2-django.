@@ -9,6 +9,7 @@ import os
 from ftplib import FTP, error_perm
 
 HOST = os.environ["FTP_HOST"]
+PORT = int(os.environ.get("FTP_PORT", "21"))
 USER = os.environ["FTP_USER"]
 PASSWORD = os.environ["FTP_PASS"]
 REMOTE_DIR = os.environ.get("FTP_DIR", "/novatech")
@@ -38,9 +39,10 @@ def subir_carpeta(ftp, local, remoto):
 
 
 def main():
-    with FTP(HOST, timeout=30) as ftp:
+    with FTP() as ftp:
+        ftp.connect(HOST, PORT, timeout=30)
         ftp.login(USER, PASSWORD)
-        print("Conectado a", HOST)
+        print(f"Conectado a {HOST}:{PORT}")
         subir_carpeta(ftp, os.path.dirname(os.path.abspath(__file__)), REMOTE_DIR)
     print("Proyecto subido correctamente por FTP.")
 
