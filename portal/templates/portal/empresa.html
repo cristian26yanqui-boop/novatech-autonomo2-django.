@@ -1,0 +1,11 @@
+{% extends "portal/base.html" %}
+{% block contenido %}
+<section class="panel">
+  <h2>Nuestra empresa</h2>
+  <p>NovaTech Solutions S.A. comercializa equipos de computación, redes empresariales, servidores y servicios de soporte tecnológico en el Ecuador.</p>
+  <h3>Horarios de atención</h3>
+  <p>{{ horarios }}</p>
+  <h3>Servicios</h3>
+  <ul>{% for s in servicios %}<li>{{ s }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="70" viewBox="0 0 260 70">
+  <rect x="4" y="8" width="54" height="54" rx="12" fill="#1f6fd1"/>
+  <path d="M18 50 V20 L44 50 V20" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="68" y="36" font-family="Segoe UI, Arial" font-size="22" font-weight="700" fill="#0b2a4a">NOVATECH</text>
+  <text x="68" y="56" font-family="Segoe UI, Arial" font-size="13" fill="#1f6fd1">SOLUTIONS S.A.</text>
+</svg>

@@ -1,0 +1,41 @@
+{% extends "portal/base.html" %}
+{% block contenido %}
+<section class="panel">
+  <h2>Clima actual</h2>
+  <div class="clima-form">
+    <input type="text" id="ciudad" value="Quito" aria-label="Ciudad">
+    <button id="btn-clima" class="btn">Consultar clima</button>
+  </div>
+  <div id="resultado" class="clima-box">
+    <p class="muted">Pulsa el botón para ver el clima.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const btn = document.getElementById("btn-clima");
+const box = document.getElementById("resultado");
+btn.addEventListener("click", async () => {
+  const ciudad = document.getElementById("ciudad").value;
+  box.innerHTML = "<p class='muted'>Consultando...</p>";
+  try {
+    const r = await fetch("{% url 'clima_api' %}?ciudad=" + encodeURIComponent(ciudad));
+    const d = await r.json();
+    if (!r.ok) { box.innerHTML = "<p class='error'>" + d.error + "</p>"; return; }
+    box.innerHTML = `
+      <img src="https://openweathermap.org/img/wn/${d.icono}@2x.png" alt="">
+      <div class="temp">${d.temperatura} °C</div>
+      <h3>${d.ciudad}</h3>
+      <ul>
+        <li><strong>Temperatura:</strong> ${d.temperatura} °C</li>
+        <li><strong>Humedad:</strong> ${d.humedad} %</li>
+        <li><strong>Descripción del clima:</strong> ${d.descripcion}</li>
+        <li><strong>Viento:</strong> ${d.viento} m/s</li>
+      </ul>`;
+  } catch (e) {
+    box.innerHTML = "<p class='error'>Error de conexión.</p>";
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "portal/base.html" %}
+{% block contenido %}
+<section class="panel form-panel">
+  <h2>¡Mensaje recibido!</h2>
+  <p class="ok">Gracias, <strong>{{ contacto.nombre }}</strong>. Tu mensaje fue guardado correctamente (registro N.º {{ contacto.id }}).</p>
+  {% if correo_enviado %}
+    <p>Te enviamos un <strong>acuse de recibo</strong> a <strong>{{ contacto.email }}</strong>.</p>
+  {% else %}
+    <p class="error">Tu mensaje se guardó, pero no pudimos enviar el correo de confirmación.</p>
+  {% endif %}
+  <a class="btn" href="{% url 'contacto' %}">Enviar otro mensaje</a>
+</section>
+{% endblock %}

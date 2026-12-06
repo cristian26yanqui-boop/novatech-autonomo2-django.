@@ -1,0 +1,10 @@
+{% extends "portal/base.html" %}
+{% block contenido %}
+<section class="panel">
+  <h2>Localización</h2>
+  <p>{{ direccion }}</p>
+  <p>{{ coordenadas }}</p>
+  <iframe class="mapa" title="Mapa"
+    src="https://www.openstreetmap.org/export/embed.html?bbox=-78.4947%2C-0.1862%2C-78.4747%2C-0.1662&amp;layer=mapnik&amp;marker=-0.1762%2C-78.4847"></iframe>
+</section>
+{% endblock %}

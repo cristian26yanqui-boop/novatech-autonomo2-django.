@@ -1,0 +1,17 @@
+{% extends "portal/base.html" %}
+{% block contenido %}
+<section class="panel">
+  <h2>Productos</h2>
+  <div class="cards">
+    {% for p in productos %}
+    <article class="product-card">
+      <h3>{{ p.nombre }}</h3>
+      <p class="tag">{{ p.categoria }}</p>
+      <p>SKU: {{ p.sku }}</p>
+      <p class="precio">${{ p.precio }}</p>
+      <p>Stock: {{ p.stock }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

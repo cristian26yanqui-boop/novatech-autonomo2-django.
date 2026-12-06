@@ -1,0 +1,17 @@
+{% extends "portal/base.html" %}
+{% block contenido %}
+<section class="panel form-panel">
+  <h2>Contacta con nosotros</h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for campo in form %}
+    <div class="campo">
+      <label for="{{ campo.id_for_label }}">{{ campo.label }} <span class="req">*</span></label>
+      {{ campo }}
+      {% for e in campo.errors %}<div class="error">{{ e }}</div>{% endfor %}
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn">Enviar</button>
+  </form>
+</section>
+{% endblock %}

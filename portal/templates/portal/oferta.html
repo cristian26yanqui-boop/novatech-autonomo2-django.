@@ -1,0 +1,10 @@
+{% extends "portal/base.html" %}
+{% block contenido %}
+<section class="panel oferta">
+  <h2>Oferta del mes</h2>
+  <h3>{{ producto }}</h3>
+  <p class="descuento">-{{ descuento }}</p>
+  <p><s>${{ precio_normal }}</s> &nbsp; <strong class="precio">${{ precio_oferta }}</strong></p>
+  <p>{{ cualidades }}</p>
+</section>
+{% endblock %}
