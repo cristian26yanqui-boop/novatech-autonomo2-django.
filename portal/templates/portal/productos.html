@@ -1,16 +1,27 @@
 {% extends "portal/base.html" %}
 {% block contenido %}
 <section class="panel">
-  <h2>Productos</h2>
+  <h2>Catálogo de Productos</h2>
+  <p class="muted">Productos cargados dinámicamente desde la base de datos.</p>
   <div class="cards">
     {% for p in productos %}
     <article class="product-card">
-      <h3>{{ p.nombre }}</h3>
-      <p class="tag">{{ p.categoria }}</p>
-      <p>SKU: {{ p.sku }}</p>
-      <p class="precio">${{ p.precio }}</p>
-      <p>Stock: {{ p.stock }}</p>
+      {% if p.imagen %}
+      <img src="{{ p.imagen.url }}" alt="{{ p.nombre }}" class="card-img">
+      {% endif %}
+      <div class="card-body">
+        <p class="tag">{{ p.categoria }}</p>
+        <h3>{{ p.nombre }}</h3>
+        <p class="desc">{{ p.descripcion }}</p>
+        <p class="sku">SKU: {{ p.sku }}</p>
+        <div class="card-footer">
+          <span class="precio">${{ p.precio }}</span>
+          <span class="stock">Stock: {{ p.stock }}</span>
+        </div>
+      </div>
     </article>
+    {% empty %}
+    <p>No hay productos registrados en la base de datos.</p>
     {% endfor %}
   </div>
 </section>

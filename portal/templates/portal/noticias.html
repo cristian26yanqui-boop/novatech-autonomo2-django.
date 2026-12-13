@@ -2,12 +2,24 @@
 {% block contenido %}
 <section class="panel">
   <h2>Noticias</h2>
-  {% for n in noticias %}
-  <article class="noticia">
-    <small>{{ n.fecha }}</small>
-    <h3>{{ n.titulo }}</h3>
-    <p>{{ n.texto }}</p>
-  </article>
-  {% endfor %}
+  <p class="muted">Publicaciones corporativas cargadas desde la tabla Noticia de la base de datos.</p>
+  <div class="noticias-list">
+    {% for n in noticias %}
+    <article class="noticia-card">
+      <div class="noticia-img-box">
+        {% if n.imagen %}
+        <img src="{{ n.imagen.url }}" alt="{{ n.titulo }}" class="noticia-img">
+        {% endif %}
+      </div>
+      <div class="noticia-body">
+        <p class="noticia-fecha"><strong>Fecha:</strong> {{ n.fecha|date:"d/m/Y" }}</p>
+        <h3 class="noticia-titulo">{{ n.titulo }}</h3>
+        <p class="noticia-contenido">{{ n.contenido }}</p>
+      </div>
+    </article>
+    {% empty %}
+    <p>No hay noticias registradas en la base de datos.</p>
+    {% endfor %}
+  </div>
 </section>
 {% endblock %}

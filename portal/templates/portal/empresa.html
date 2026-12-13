@@ -1,11 +1,47 @@
 {% extends "portal/base.html" %}
+{% load static %}
 {% block contenido %}
 <section class="panel">
-  <h2>Nuestra empresa</h2>
-  <p>NovaTech Solutions S.A. comercializa equipos de computación, redes empresariales, servidores y servicios de soporte tecnológico en el Ecuador.</p>
-  <h3>Horarios de atención</h3>
-  <p>{{ horarios }}</p>
-  <h3>Servicios</h3>
-  <ul>{% for s in servicios %}<li>{{ s }}</li>{% endfor %}</ul>
+  <h2>Nuestra Empresa</h2>
+
+  <div class="mv-grid">
+    <div class="mv-box">
+      <h3>Misión</h3>
+      <p>{{ mision }}</p>
+    </div>
+    <div class="mv-box">
+      <h3>Visión</h3>
+      <p>{{ vision }}</p>
+    </div>
+  </div>
+
+  <h3>Valores Corporativos</h3>
+  <div class="valores-grid">
+    {% for titulo, desc in valores %}
+    <div class="valor-item">
+      <strong>{{ titulo }}</strong>
+      <p>{{ desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h3>Organigrama Empresarial</h3>
+  <div class="org-wrap">
+    <img src="{% static 'portal/organigrama.png' %}" alt="Organigrama NovaTech Solutions S.A." class="org-img">
+  </div>
+
+  <h3>Nuestro Equipo de Colaboradores</h3>
+  <div class="team-grid">
+    {% for colab in colaboradores %}
+    <article class="team-card">
+      <img src="{% static colab.foto %}" alt="{{ colab.nombre }}" class="team-photo">
+      <h4>{{ colab.nombre }}</h4>
+      <p class="team-role">{{ colab.cargo }}</p>
+      <p class="team-area">{{ colab.area }}</p>
+    </article>
+    {% endfor %}
+  </div>
+
+  <p class="horario-bar"><strong>Horario de atención:</strong> {{ horarios }}</p>
 </section>
 {% endblock %}

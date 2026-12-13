@@ -1,10 +1,22 @@
 {% extends "portal/base.html" %}
+{% load static %}
 {% block contenido %}
 <section class="panel">
   <h2>Localización</h2>
-  <p>{{ direccion }}</p>
-  <p>{{ coordenadas }}</p>
-  <iframe class="mapa" title="Mapa"
-    src="https://www.openstreetmap.org/export/embed.html?bbox=-78.4947%2C-0.1862%2C-78.4747%2C-0.1662&amp;layer=mapnik&amp;marker=-0.1762%2C-78.4847"></iframe>
+  <div class="loc-grid">
+    <div class="loc-info">
+      <p><strong>Dirección:</strong> {{ direccion }}</p>
+      <p><strong>Coordenadas GPS:</strong> {{ coordenadas }}</p>
+      <p><strong>Teléfono:</strong> {{ telefono }}</p>
+      <p><strong>Horario:</strong> {{ horarios }}</p>
+      <a class="btn" target="_blank" rel="noopener"
+         href="https://www.openstreetmap.org/?mlat=-0.1762&amp;mlon=-78.4847#map=16/-0.1762/-78.4847">
+        Ver en OpenStreetMap
+      </a>
+    </div>
+  </div>
+  <div class="mapa-wrap">
+    <img src="{% static 'portal/mapa_quito.png' %}" alt="Mapa de ubicación NovaTech Solutions Quito" class="mapa-img">
+  </div>
 </section>
 {% endblock %}

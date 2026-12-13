@@ -5,50 +5,79 @@ from django.http import JsonResponse
 from django.shortcuts import render
 
 from .forms import ContactoForm
-
-PRODUCTOS = [
-    {"sku": "NV-LAP-001", "categoria": "Portátiles", "nombre": "Workstation NovaBook Pro 16", "precio": 1850.00, "stock": 12},
-    {"sku": "NV-MON-002", "categoria": "Monitores", "nombre": "Monitor Curvo UltraWide 34", "precio": 540.00, "stock": 18},
-    {"sku": "NV-NET-003", "categoria": "Redes", "nombre": "Router Empresarial AX6000", "precio": 320.00, "stock": 25},
-]
-
-NOTICIAS = [
-    {"fecha": "01/12/2026", "titulo": "NovaTech abre su nueva sucursal en Quito norte",
-     "texto": "Ampliamos nuestra atención para ofrecer soporte técnico más cercano a nuestros clientes."},
-    {"fecha": "20/11/2026", "titulo": "Nuevo servicio de auditoría de seguridad de bases de datos",
-     "texto": "Evaluamos permisos, cifrado y respaldos para proteger la información de tu empresa."},
-    {"fecha": "05/11/2026", "titulo": "Alianza con fabricantes de redes empresariales",
-     "texto": "Más equipos con garantía extendida para proyectos corporativos."},
-]
+from .models import Noticia, OfertaMes, Producto
 
 
 def home(request):
-    return render(request, "portal/home.html", {"activo": "home"})
+    ctx = {
+        "activo": "home",
+        "total_productos": Producto.objects.count(),
+        "total_ofertas": OfertaMes.objects.filter(activo=True).count(),
+        "total_noticias": Noticia.objects.count(),
+    }
+    return render(request, "portal/home.html", ctx)
 
 
 def empresa(request):
     ctx = {
         "activo": "empresa",
+        "mision": (
+            "Proveer soluciones integrales de equipamiento tecnológico, redes empresariales, "
+            "middleware y seguridad de bases de datos que impulsen la transformación digital "
+            "segura de las organizaciones en el Ecuador."
+        ),
+        "vision": (
+            "Consolidarnos al 2030 como el referente nacional en infraestructura tecnológica "
+            "y protección de datos corporativos, reconocidos por la excelencia técnica, "
+            "innovación continua y cercanía con nuestros clientes."
+        ),
+        "valores": [
+            ("Seguridad e Integridad", "Protegemos la confidencialidad y disponibilidad de la información."),
+            ("Innovación Continua", "Adoptamos arquitecturas modernas, APIs REST y estándares abiertos."),
+            ("Compromiso con el Cliente", "Acompañamiento técnico oportuno antes, durante y después de cada proyecto."),
+            ("Transparencia y Ética", "Relaciones comerciales claras, garantía real y cumplimiento normativo."),
+        ],
         "horarios": "Lunes a Viernes: 08:30 a 18:30 | Sábados: 09:00 a 14:00",
-        "servicios": ["Venta de hardware y computadoras", "Redes empresariales", "Seguridad de bases de datos"],
+        "colaboradores": [
+            {
+                "nombre": "Ing. Cristian Yanqui",
+                "cargo": "Gerente General",
+                "area": "Dirección Estratégica y Arquitectura",
+                "foto": "portal/colab_gerente.png",
+            },
+            {
+                "nombre": "Ing. Andrea Morales",
+                "cargo": "Directora de Tecnología",
+                "area": "Infraestructura, Redes y Servidores",
+                "foto": "portal/colab_ti.png",
+            },
+            {
+                "nombre": "Ing. Luis Ramírez",
+                "cargo": "Líder de Seguridad y BD",
+                "area": "Auditoría, Middleware y Respaldos",
+                "foto": "portal/colab_seguridad.png",
+            },
+            {
+                "nombre": "Lic. Valeria Paredes",
+                "cargo": "Directora Comercial",
+                "area": "Ventas Corporativas y Atención al Cliente",
+                "foto": "portal/colab_comercial.png",
+            },
+        ],
     }
     return render(request, "portal/empresa.html", ctx)
 
 
 def productos(request):
-    return render(request, "portal/productos.html", {"activo": "productos", "productos": PRODUCTOS})
+    """Carga los productos directamente desde la base de datos."""
+    lista = Producto.objects.all()
+    return render(request, "portal/productos.html", {"activo": "productos", "productos": lista})
 
 
 def oferta(request):
-    ctx = {
-        "activo": "oferta",
-        "producto": "Workstation NovaBook Pro 16",
-        "descuento": "20%",
-        "precio_normal": 1850.00,
-        "precio_oferta": 1480.00,
-        "cualidades": "Procesador Core i9, 32 GB RAM DDR5, SSD 1 TB NVMe y garantía de 3 años.",
-    }
-    return render(request, "portal/oferta.html", ctx)
+    """Carga las ofertas del mes vigentes directamente desde la base de datos."""
+    ofertas = OfertaMes.objects.filter(activo=True).select_related("producto")
+    return render(request, "portal/oferta.html", {"activo": "oferta", "ofertas": ofertas})
 
 
 def localizacion(request):
@@ -56,20 +85,24 @@ def localizacion(request):
         "activo": "localizacion",
         "direccion": "Av. Amazonas N36-152 y Naciones Unidas, Edificio NovaTech, Quito - Ecuador",
         "coordenadas": "Latitud: -0.1762, Longitud: -78.4847",
+        "telefono": "(02) 394-8200",
+        "horarios": "Lunes a Viernes: 08:30 a 18:30 | Sábados: 09:00 a 14:00",
     }
     return render(request, "portal/localizacion.html", ctx)
 
 
 def noticias(request):
-    return render(request, "portal/noticias.html", {"activo": "noticias", "noticias": NOTICIAS})
+    """Carga las noticias desde la tabla Noticia de la base de datos."""
+    lista = Noticia.objects.all()
+    return render(request, "portal/noticias.html", {"activo": "noticias", "noticias": lista})
 
 
 def contacto(request):
-    """Paso 1: guarda en la tabla Contacto y envía el acuse de recibo por correo."""
+    """Guarda en la tabla Contacto y envía el acuse de recibo por correo."""
     if request.method == "POST":
         form = ContactoForm(request.POST)
         if form.is_valid():
-            c = form.save()  # guarda en la base de datos (tabla Contacto)
+            c = form.save()
             correo_enviado = True
             try:
                 send_mail(
@@ -86,15 +119,18 @@ def contacto(request):
                 )
             except Exception:
                 correo_enviado = False
-            return render(request, "portal/contacto_ok.html",
-                          {"activo": "contacto", "contacto": c, "correo_enviado": correo_enviado})
+            return render(
+                request,
+                "portal/contacto_ok.html",
+                {"activo": "contacto", "contacto": c, "correo_enviado": correo_enviado},
+            )
     else:
         form = ContactoForm()
     return render(request, "portal/contacto.html", {"activo": "contacto", "form": form})
 
 
 def clima(request):
-    """Paso 2: página con el botón de clima."""
+    """Página con el reporteador de clima."""
     return render(request, "portal/clima.html", {"activo": "clima"})
 
 

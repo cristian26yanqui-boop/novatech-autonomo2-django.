@@ -1,27 +1,91 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #e9eef5; color: #1c2a3a; }
-.portal-window { max-width: 1000px; margin: 20px auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.15); overflow: hidden; }
+.portal-window { max-width: 1060px; margin: 20px auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.15); overflow: hidden; }
 .site-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #0b2a4a; color: #fff; }
-.site-header h1 { margin: 0; font-size: 1.9rem; }
+.site-header h1 { margin: 0; font-size: 1.85rem; }
+.site-header .subtitle { margin: 2px 0 0; font-size: .85rem; color: #b9d3f2; }
 .company-logo-box { background: #fff; border-radius: 8px; padding: 4px 10px; }
 .company-logo-box img { height: 54px; display: block; }
 .main-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; background: #d5dde8; }
 .nav-btn { flex: 1; text-align: center; padding: 10px 6px; font-size: .78rem; font-weight: 600; text-decoration: none; color: #0b2a4a; background: #f3f6fa; border: 1px solid #9fb0c4; border-radius: 4px; transition: background .2s; }
 .nav-btn:hover, .nav-btn.active { background: #1f6fd1; color: #fff; }
-.clima-btn { background: #5aa0e0; color: #fff; }
-.cuerpo { min-height: 380px; padding: 20px; }
+.noticias-btn { background: #e67e22; color: #fff; border-color: #c8640e; }
+.noticias-btn:hover, .noticias-btn.active { background: #c8640e; color: #fff; }
+.clima-btn { background: #4a90d9; color: #fff; border-color: #2f72b8; }
+.cuerpo { min-height: 400px; padding: 22px 24px; }
 .site-footer { padding: 12px; text-align: center; font-size: .8rem; background: #0b2a4a; color: #cfd9e6; }
-.home-hero { position: relative; border-radius: 8px; overflow: hidden; }
-.hero-bg-img { width: 100%; display: block; }
-.home-overlay { position: absolute; inset: auto 0 0 0; padding: 24px; background: linear-gradient(transparent, rgba(0,0,0,.7)); color: #fff; }
-.panel h2 { color: #0b2a4a; border-bottom: 3px solid #1f6fd1; padding-bottom: 6px; }
-.cards { display: flex; flex-wrap: wrap; gap: 16px; }
-.product-card { flex: 1 1 250px; padding: 16px; border: 1px solid #c4d0de; border-radius: 8px; background: #f8fafd; }
-.tag { display: inline-block; background: #1f6fd1; color: #fff; padding: 2px 10px; border-radius: 10px; font-size: .8rem; }
-.precio { color: #0a8a3a; font-size: 1.3rem; font-weight: 700; }
-.descuento { display: inline-block; background: #d62828; color: #fff; padding: 4px 14px; border-radius: 6px; font-weight: 700; }
-.noticia { border-left: 4px solid #1f6fd1; padding: 4px 14px; margin-bottom: 14px; background: #f8fafd; }
-.mapa { width: 100%; height: 320px; border: 1px solid #c4d0de; border-radius: 6px; }
+
+/* Home */
+.home-hero { position: relative; border-radius: 8px; overflow: hidden; margin-bottom: 18px; }
+.hero-bg-img { width: 100%; max-height: 290px; object-fit: cover; display: block; }
+.home-overlay { position: absolute; inset: auto 0 0 0; padding: 20px 24px; background: linear-gradient(transparent, rgba(7,24,44,.88)); color: #fff; }
+.home-overlay h2 { margin: 0 0 4px; font-size: 1.45rem; }
+.home-overlay p { margin: 0; font-size: .92rem; color: #dbeafe; }
+.highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.hl-card { background: #f4f8fd; border: 1px solid #c4d4e8; border-top: 4px solid #1f6fd1; border-radius: 8px; padding: 14px; }
+.hl-card strong { display: block; color: #0b2a4a; margin-bottom: 6px; font-size: .96rem; }
+.hl-card span { font-size: .86rem; color: #4a5a6d; }
+
+/* Panels */
+.panel h2 { color: #0b2a4a; border-bottom: 3px solid #1f6fd1; padding-bottom: 6px; margin-top: 0; }
+.panel h3 { color: #0b2a4a; margin: 18px 0 10px; }
+
+/* Empresa */
+.mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.mv-box { background: #f4f8fd; border-left: 4px solid #1f6fd1; border-radius: 6px; padding: 14px 16px; }
+.mv-box h3 { margin-top: 0; }
+.valores-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.valor-item { background: #f8fafd; border: 1px solid #d1dce9; border-radius: 6px; padding: 10px 14px; }
+.valor-item strong { color: #1f6fd1; display: block; margin-bottom: 4px; }
+.valor-item p { margin: 0; font-size: .88rem; }
+.org-wrap { text-align: center; margin: 10px 0 18px; }
+.org-img { max-width: 100%; border-radius: 8px; border: 1px solid #c4d0de; }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.team-card { background: #f8fafd; border: 1px solid #c4d0de; border-radius: 8px; padding: 12px; text-align: center; }
+.team-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid #1f6fd1; margin-bottom: 8px; }
+.team-card h4 { margin: 4px 0; font-size: .95rem; color: #0b2a4a; }
+.team-role { margin: 2px 0; font-weight: 700; color: #1f6fd1; font-size: .84rem; }
+.team-area { margin: 2px 0; font-size: .78rem; color: #566576; }
+.horario-bar { margin-top: 18px; padding: 10px 14px; background: #eaf3ff; border-radius: 6px; font-size: .9rem; }
+
+/* Productos */
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.product-card { border: 1px solid #c4d0de; border-radius: 10px; background: #f8fafd; overflow: hidden; display: flex; flex-direction: column; }
+.card-img { width: 100%; height: 190px; object-fit: cover; display: block; }
+.card-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; }
+.card-body h3 { margin: 6px 0; font-size: 1.08rem; }
+.card-body .desc { font-size: .88rem; color: #435365; margin: 4px 0 8px; flex: 1; }
+.sku { font-size: .8rem; color: #66788a; margin: 0 0 8px; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #dbe4ef; padding-top: 8px; }
+.tag { display: inline-block; align-self: flex-start; background: #1f6fd1; color: #fff; padding: 2px 10px; border-radius: 10px; font-size: .78rem; margin: 0; }
+.precio { color: #0a8a3a; font-size: 1.25rem; font-weight: 700; }
+.stock { font-size: .85rem; font-weight: 600; color: #0b2a4a; }
+
+/* Ofertas */
+.ofertas-list { display: flex; flex-direction: column; gap: 18px; }
+.oferta-card { display: grid; grid-template-columns: 320px 1fr; gap: 20px; border: 1px solid #c4d0de; border-radius: 10px; background: #f8fafd; overflow: hidden; align-items: center; }
+.oferta-img { width: 100%; height: 210px; object-fit: cover; display: block; }
+.oferta-info { padding: 16px 18px 16px 0; }
+.descuento { display: inline-block; background: #d62828; color: #fff; padding: 4px 12px; border-radius: 6px; font-weight: 700; font-size: .88rem; }
+.vigencia { display: inline-block; margin-left: 8px; background: #eaf3ff; color: #0b2a4a; padding: 4px 10px; border-radius: 6px; font-size: .82rem; font-weight: 600; }
+.precios-linea { margin: 8px 0; }
+.precio-antes { color: #7b8a9b; margin-right: 10px; font-size: 1rem; }
+
+/* Localización */
+.loc-info { background: #f4f8fd; border: 1px solid #c4d4e8; border-radius: 8px; padding: 14px 18px; margin-bottom: 16px; }
+.loc-info p { margin: 5px 0; }
+.mapa-wrap { text-align: center; }
+.mapa-img { width: 100%; border-radius: 8px; border: 1px solid #c4d0de; display: block; }
+
+/* Noticias (esquema: imagen izquierda, fecha/titulo/contenido derecha) */
+.noticias-list { display: flex; flex-direction: column; gap: 18px; }
+.noticia-card { display: grid; grid-template-columns: 280px 1fr; gap: 20px; background: #fff9f2; border: 1px solid #f0c292; border-left: 6px solid #e67e22; border-radius: 10px; padding: 16px; align-items: center; }
+.noticia-img { width: 100%; height: 175px; object-fit: cover; border-radius: 8px; display: block; }
+.noticia-fecha { margin: 0 0 6px; font-size: .85rem; color: #b85d0b; }
+.noticia-titulo { margin: 0 0 8px; font-size: 1.15rem; color: #0b2a4a; }
+.noticia-contenido { margin: 0; font-size: .92rem; line-height: 1.5; color: #2f3e4e; }
+
+/* Formularios y Clima */
 .form-panel { max-width: 560px; margin: 0 auto; text-align: left; }
 .form-panel h2 { text-align: center; border: 0; }
 .campo { margin-bottom: 14px; }
@@ -32,11 +96,17 @@ input[type=text], input[type=email], textarea { width: 100%; padding: 9px; borde
 .btn:hover { background: #154f9a; }
 .error { color: #c0121f; font-size: .9rem; }
 .ok { color: #0a7a35; }
-.muted { color: #6b7a8c; }
+.muted { color: #6b7a8c; font-size: .9rem; margin-top: -6px; margin-bottom: 14px; }
 .clima-form { display: flex; gap: 10px; margin-bottom: 16px; }
 .clima-form input { max-width: 260px; }
 .clima-box { text-align: center; padding: 24px; border: 1px solid #c4d0de; border-radius: 10px; background: #eaf3ff; }
 .clima-box ul { list-style: none; padding: 0; text-align: left; display: inline-block; }
 .clima-box li { padding: 4px 0; }
 .temp { font-size: 3rem; font-weight: 700; color: #1f6fd1; }
-@media (max-width: 700px) { .site-header h1 { font-size: 1.3rem; } .nav-btn { flex: 1 1 45%; } }
+
+@media (max-width: 780px) {
+  .site-header h1 { font-size: 1.3rem; }
+  .nav-btn { flex: 1 1 45%; }
+  .highlights, .mv-grid, .valores-grid, .cards, .team-grid, .oferta-card, .noticia-card { grid-template-columns: 1fr; }
+  .oferta-info { padding: 14px; }
+}

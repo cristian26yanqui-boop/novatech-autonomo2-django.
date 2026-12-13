@@ -10,7 +10,10 @@
 <body>
 <div class="portal-window">
   <header class="site-header">
-    <div class="company-brand"><h1>NovaTech Solutions</h1></div>
+    <div class="company-brand">
+      <h1>NovaTech Solutions</h1>
+      <p class="subtitle">Equipamiento Tecnológico, Redes y Seguridad de Datos</p>
+    </div>
     <div class="company-logo-box"><img src="{% static 'portal/logo_novatech.svg' %}" alt="Logo NovaTech"></div>
   </header>
 
@@ -21,7 +24,7 @@
     <a class="nav-btn {% if activo == 'oferta' %}active{% endif %}" href="{% url 'oferta' %}">OFERTA DEL MES</a>
     <a class="nav-btn {% if activo == 'localizacion' %}active{% endif %}" href="{% url 'localizacion' %}">LOCALIZACIÓN</a>
     <a class="nav-btn {% if activo == 'contacto' %}active{% endif %}" href="{% url 'contacto' %}">CONTACTO</a>
-    <a class="nav-btn {% if activo == 'noticias' %}active{% endif %}" href="{% url 'noticias' %}">NOTICIAS</a>
+    <a class="nav-btn noticias-btn {% if activo == 'noticias' %}active{% endif %}" href="{% url 'noticias' %}">NOTICIAS</a>
     <a class="nav-btn clima-btn {% if activo == 'clima' %}active{% endif %}" href="{% url 'clima' %}">CLIMA</a>
   </nav>
 

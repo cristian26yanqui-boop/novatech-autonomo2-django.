@@ -2,7 +2,33 @@
 {% load static %}
 {% block contenido %}
 <div class="home-hero">
-  <img src="{% static 'portal/hero_empresa.svg' %}" class="hero-bg-img" alt="NovaTech">
-  <div class="home-overlay"><h2>Innovación y tecnología segura al servicio del Ecuador</h2></div>
+  <img src="{% static 'portal/hero_empresa.svg' %}" class="hero-bg-img" alt="NovaTech Solutions">
+  <div class="home-overlay">
+    <h2>Innovación y tecnología segura al servicio del Ecuador</h2>
+    <p>Equipamiento corporativo, redes de alto rendimiento, middleware y seguridad de bases de datos.</p>
+  </div>
 </div>
+
+<section class="panel home-intro">
+  <h2>Bienvenidos a NovaTech Solutions S.A.</h2>
+  <p>
+    Somos una empresa ecuatoriana especializada en la comercialización de estaciones de trabajo,
+    servidores, equipos de conectividad empresarial y consultoría en seguridad de bases de datos.
+    Acompañamos a pymes e instituciones en su modernización tecnológica con soporte certificado.
+  </p>
+  <div class="highlights">
+    <div class="hl-card">
+      <strong>{{ total_productos }} Productos en Catálogo</strong>
+      <span>Equipos corporativos gestionados en tiempo real desde nuestra base de datos.</span>
+    </div>
+    <div class="hl-card">
+      <strong>{{ total_ofertas }} Ofertas del Mes</strong>
+      <span>Descuentos vigentes en hardware de alto desempeño con garantía extendida.</span>
+    </div>
+    <div class="hl-card">
+      <strong>{{ total_noticias }} Noticias y Novedades</strong>
+      <span>Mantente informado sobre lanzamientos, alianzas y ciberseguridad.</span>
+    </div>
+  </div>
+</section>
 {% endblock %}

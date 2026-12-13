@@ -150,3 +150,6 @@ else:
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER or "NovaTech Solutions <no-reply@novatech.ec>"
 
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
+
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'

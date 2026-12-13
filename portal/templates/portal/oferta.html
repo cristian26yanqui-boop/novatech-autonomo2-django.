@@ -1,10 +1,30 @@
 {% extends "portal/base.html" %}
 {% block contenido %}
-<section class="panel oferta">
-  <h2>Oferta del mes</h2>
-  <h3>{{ producto }}</h3>
-  <p class="descuento">-{{ descuento }}</p>
-  <p><s>${{ precio_normal }}</s> &nbsp; <strong class="precio">${{ precio_oferta }}</strong></p>
-  <p>{{ cualidades }}</p>
+<section class="panel">
+  <h2>Ofertas del Mes</h2>
+  <p class="muted">Promociones vigentes cargadas directamente desde la base de datos.</p>
+  <div class="ofertas-list">
+    {% for o in ofertas %}
+    <article class="oferta-card">
+      {% if o.imagen %}
+      <img src="{{ o.imagen.url }}" alt="{{ o.producto.nombre }}" class="oferta-img">
+      {% elif o.producto.imagen %}
+      <img src="{{ o.producto.imagen.url }}" alt="{{ o.producto.nombre }}" class="oferta-img">
+      {% endif %}
+      <div class="oferta-info">
+        <span class="descuento">-{{ o.porcentaje_descuento }}% OFF</span>
+        <span class="vigencia">{{ o.mes_vigencia }}</span>
+        <h3>{{ o.producto.nombre }}</h3>
+        <p class="precios-linea">
+          <s class="precio-antes">${{ o.producto.precio }}</s>
+          <strong class="precio">${{ o.precio_oferta }}</strong>
+        </p>
+        <p>{{ o.cualidades }}</p>
+      </div>
+    </article>
+    {% empty %}
+    <p>No hay ofertas activas registradas en la base de datos.</p>
+    {% endfor %}
+  </div>
 </section>
 {% endblock %}
