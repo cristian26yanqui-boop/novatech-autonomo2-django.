@@ -1,0 +1,110 @@
+[
+{
+  "model": "portal.producto",
+  "pk": 1,
+  "fields": {
+    "sku": "NV-LAP-001",
+    "categoria": "Portátiles",
+    "nombre": "Workstation NovaBook Pro 16",
+    "descripcion": "Estación de trabajo Intel Core i9, 32 GB RAM DDR5, SSD 1 TB NVMe y cifrado de disco.",
+    "precio": "1850.00",
+    "stock": 12,
+    "imagen": "productos/workstation_novabook.png"
+  }
+},
+{
+  "model": "portal.producto",
+  "pk": 2,
+  "fields": {
+    "sku": "NV-MON-002",
+    "categoria": "Monitores",
+    "nombre": "Monitor Curvo UltraWide 34 pulgadas",
+    "descripcion": "Panel IPS curvo de 34 pulgadas, 165 Hz, USB-C con carga de 90 W y calibración de color.",
+    "precio": "540.00",
+    "stock": 18,
+    "imagen": "productos/monitor_ultrawide.png"
+  }
+},
+{
+  "model": "portal.producto",
+  "pk": 3,
+  "fields": {
+    "sku": "NV-NET-003",
+    "categoria": "Redes",
+    "nombre": "Router Empresarial AX6000",
+    "descripcion": "Wi-Fi 6 corporativo con doble WAN Gigabit, soporte VPN IPsec, VLAN y firewall integrado.",
+    "precio": "320.00",
+    "stock": 25,
+    "imagen": "productos/router_ax6000.png"
+  }
+},
+{
+  "model": "portal.producto",
+  "pk": 4,
+  "fields": {
+    "sku": "NV-SRV-004",
+    "categoria": "Servidores",
+    "nombre": "Servidor Rack NovaServer X8",
+    "descripcion": "Servidor de 16 núcleos Xeon, 64 GB RAM ECC y almacenamiento redundante RAID 10.",
+    "precio": "3490.00",
+    "stock": 6,
+    "imagen": "productos/servidor_rack.png"
+  }
+},
+{
+  "model": "portal.ofertames",
+  "pk": 1,
+  "fields": {
+    "producto": 1,
+    "porcentaje_descuento": 20,
+    "precio_oferta": "1480.00",
+    "cualidades": "Procesador Intel Core i9, 32 GB RAM DDR5, SSD 1 TB NVMe, mochila ejecutiva y garantía de 3 años.",
+    "mes_vigencia": "Diciembre 2026",
+    "imagen": "ofertas/oferta_workstation.png",
+    "activo": true
+  }
+},
+{
+  "model": "portal.ofertames",
+  "pk": 2,
+  "fields": {
+    "producto": 3,
+    "porcentaje_descuento": 15,
+    "precio_oferta": "272.00",
+    "cualidades": "Incluye configuración inicial de VPN corporativa y soporte técnico remoto sin costo por 6 meses.",
+    "mes_vigencia": "Diciembre 2026",
+    "imagen": "ofertas/oferta_router.png",
+    "activo": true
+  }
+},
+{
+  "model": "portal.noticia",
+  "pk": 1,
+  "fields": {
+    "fecha": "2026-12-10",
+    "titulo": "NovaTech inaugura su nueva sucursal en Quito Norte",
+    "contenido": "Ampliamos nuestra infraestructura de atención empresarial y laboratorio técnico en la Av. Amazonas y Naciones Unidas para brindar soporte especializado en tiempo récord.",
+    "imagen": "noticias/noticia_sucursal.png"
+  }
+},
+{
+  "model": "portal.noticia",
+  "pk": 2,
+  "fields": {
+    "fecha": "2026-12-03",
+    "titulo": "Nuevo servicio de auditoría de seguridad de bases de datos y middleware",
+    "contenido": "Lanzamos nuestro programa integral de evaluación de permisos, cifrado en tránsito, pruebas contra inyección SQL y arquitectura segura de APIs REST para empresas ecuatorianas.",
+    "imagen": "noticias/noticia_seguridad.png"
+  }
+},
+{
+  "model": "portal.noticia",
+  "pk": 3,
+  "fields": {
+    "fecha": "2026-11-22",
+    "titulo": "Alianza estratégica en redes empresariales de alta disponibilidad",
+    "contenido": "Fortalecemos nuestro catálogo corporativo con routers y switches de última generación con garantía extendida de tres años y respaldo técnico local.",
+    "imagen": "noticias/noticia_alianza.png"
+  }
+}
+]
